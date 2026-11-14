@@ -10,7 +10,7 @@ S2 / C2 = their second final elites. Comparisons and decision rule exactly as de
   2. cross-class with second elites  S2 vs C2 (20 cells), Holm over the 20
   3. reference  Stage 2's S1 vs C1 (Holm over Stage 2's 250 cells, from transfer_paired.csv)
 
-Run from the repository root:  python papers/parameter_transfer/m2a_analysis.py
+Run from the repository root:  python paper_utils/parameter_transfer/m2a_analysis.py
 """
 import glob
 import json
@@ -22,7 +22,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-OUT = os.path.join(ROOT, "papers", "parameter_transfer")
+OUT = os.path.join(ROOT, "paper_utils", "parameter_transfer")
 TAB = os.path.join(OUT, "tables")
 sys.path.insert(0, os.path.join(ROOT, "src"))
 os.chdir(ROOT)

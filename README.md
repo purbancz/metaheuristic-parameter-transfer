@@ -1,5 +1,7 @@
 # Code for "Transferring tuned configurations of continuous metaheuristics to subset selection"
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24090959.svg)](https://doi.org/10.5281/zenodo.24090959)
+[![Data](https://img.shields.io/badge/data-10.71580%2FSANO%2FQPU2E7-1f6feb.svg)](https://doi.org/10.71580/SANO/QPU2E7)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
 [![Built on jMetalPy](https://img.shields.io/badge/built%20on-jMetalPy%201.7-orange.svg)](https://github.com/jMetal/jMetalPy)
@@ -14,7 +16,8 @@ It contains the 25 metaheuristics of the study and the four baselines, the decod
 state into a subset, the ten maximum-coverage instances, the tuned configurations, the experiment runner,
 and the scripts that produce every table and figure of the paper. It is the part of the authors' research
 package `metaheuristiczoo` that the study uses, reduced to what the study runs; the code of the algorithms
-is copied from it without changes to what it computes.
+is copied from it without changes to what it computes. The result files are published separately in the
+RODBUK repository: https://doi.org/10.71580/SANO/QPU2E7.
 
 ## Contents
 
@@ -27,9 +30,9 @@ is copied from it without changes to what it computes.
 | `scripts/fetch_subset_data.py` | downloads the instance networks and checks their SHA-256 |
 | `scripts/run_experiment.py` | runs a campaign (main comparison or a follow-up); can be stopped and restarted |
 | `scripts/analyze_transfer.py` | paired statistics of the main comparison |
-| `papers/parameter_transfer/*.py` | tables and numbers of the paper and of the three follow-ups |
-| `papers/parameter_transfer/parameter_spaces.json` | the irace parameter ranges of the 25 algorithms (used for the parameter-difference table) |
-| `papers/parameter_transfer/ola2027/` | the paper's figures (`figures_ola.py`) and LaTeX tables (`build_ola.py`) |
+| `paper_utils/*.py` | tables and numbers of the paper and of the three follow-ups |
+| `paper_utils/parameter_spaces.json` | the irace parameter ranges of the 25 algorithms (used for the parameter-difference table) |
+| `paper_utils/ola2027/` | the paper's figures (`figures_ola.py`) and LaTeX tables (`build_ola.py`) |
 
 ### Parameter sets
 
@@ -78,17 +81,17 @@ the files by pattern, so the names make no difference to them. Then run
 
 ```bash
 python scripts/analyze_transfer.py
-python papers/parameter_transfer/analysis.py
-python papers/parameter_transfer/m2a_analysis.py
-python papers/parameter_transfer/m1a_analysis.py
-python papers/parameter_transfer/m3_analysis.py
-python papers/parameter_transfer/ola2027/figures_ola.py
-python papers/parameter_transfer/ola2027/build_ola.py
+python paper_utils/analysis.py
+python paper_utils/m2a_analysis.py
+python paper_utils/m1a_analysis.py
+python paper_utils/m3_analysis.py
+python paper_utils/ola2027/figures_ola.py
+python paper_utils/ola2027/build_ola.py
 ```
 
 The first command writes `experiment_results/analysis/transfer/`; the others write
-`papers/parameter_transfer/tables/`, the `*numbers.json` files, and the paper's figures and LaTeX tables
-under `papers/parameter_transfer/ola2027/`. The same files are in the dataset (`derived/`), and a run of
+`paper_utils/tables/`, the `*numbers.json` files, and the paper's figures and LaTeX tables
+under `paper_utils/ola2027/`. The same files are in the dataset (`derived/`), and a run of
 these scripts on the published results reproduces them byte for byte. The figures use the Source Sans Pro
 font when it is installed (`FIG_FONT` selects another one).
 

@@ -11,7 +11,7 @@ authors:
   - family-names: "Urbańczyk"
     given-names: "Piotr"
     orcid: "https://orcid.org/0000-0001-8838-2354"
-    affiliation: "Sano – Centre for Computational Personalised Medicine"
+    affiliation: "Sano – Centre for Computational Personalised Medicine; Jagiellonian University"
     email: "p.urbanczyk@sanoscience.org"
   - family-names: "Urbańczyk"
     given-names: "Aleksandra"
@@ -19,6 +19,7 @@ authors:
     affiliation: "AGH University of Krakow"
     email: "aurbanczyk@agh.edu.pl"
 version: "1.0"
+doi: 10.5281/zenodo.24090959
 license: MIT
 repository-code: "https://github.com/purbancz/metaheuristic-parameter-transfer"
 keywords:

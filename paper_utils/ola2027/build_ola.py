@@ -4,7 +4,7 @@ Read-only on everything outside ola2027/. Inputs: ../tables/*.csv, ../numbers.js
 parameter sets' `preamble` fields (asserted, not parsed) and the Stage 2 run table's certified optima
 (asserted). No number in a table is typed by hand except the instance definitions of the 9g-amendment
 table and the tuning-protocol facts of Table 1; both are asserted against their sources below.
-Run:  python papers/parameter_transfer/ola2027/build_ola.py
+Run:  python paper_utils/parameter_transfer/ola2027/build_ola.py
 """
 import json
 import os
@@ -13,7 +13,7 @@ import numpy as np
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PT = os.path.dirname(HERE)                                   # papers/parameter_transfer
+PT = os.path.dirname(HERE)                                   # paper_utils/parameter_transfer
 ROOT = os.path.dirname(os.path.dirname(PT))                  # repository root
 TAB, OUT_T = os.path.join(PT, "tables"), os.path.join(HERE, "tables")
 os.makedirs(OUT_T, exist_ok=True)

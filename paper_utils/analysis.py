@@ -2,10 +2,10 @@
 
 Read-only with respect to the campaign: reads the Stage 2 analysis CSVs, the three parameter sets,
 the irace parameter spaces (parameter_spaces.json, exported from the tuning code) and the HDF5 result
-files (run_times, stored configurations); writes only under papers/parameter_transfer/{tables,figures}/ and
-papers/parameter_transfer/numbers.json.
+files (run_times, stored configurations); writes only under paper_utils/parameter_transfer/{tables,figures}/ and
+paper_utils/parameter_transfer/numbers.json.
 
-Run from the root of the code:  python papers/parameter_transfer/analysis.py
+Run from the root of the code:  python paper_utils/parameter_transfer/analysis.py
 """
 import glob
 import json
@@ -18,7 +18,7 @@ import pandas as pd
 from scipy.stats import spearmanr
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-OUT = os.path.join(ROOT, "papers", "parameter_transfer")
+OUT = os.path.join(ROOT, "paper_utils", "parameter_transfer")
 TAB, FIG = os.path.join(OUT, "tables"), os.path.join(OUT, "figures")
 os.makedirs(TAB, exist_ok=True)
 os.makedirs(FIG, exist_ok=True)

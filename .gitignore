@@ -3,10 +3,10 @@
 .vscode/
 __pycache__/
 *.egg-info/
-# results and data stay outside the repository (published as a dataset; instances are fetched)
+# results and data stay outside the repository (published as a dataset)
 experiment_results/
-papers/parameter_transfer/tables/
-papers/parameter_transfer/figures/
-papers/parameter_transfer/*numbers.json
-papers/parameter_transfer/ola2027/tables/
-papers/parameter_transfer/ola2027/figures/
+paper_utils/parameter_transfer/tables/
+paper_utils/parameter_transfer/figures/
+paper_utils/parameter_transfer/*numbers.json
+paper_utils/ola2027/tables/
+paper_utils/ola2027/figures/

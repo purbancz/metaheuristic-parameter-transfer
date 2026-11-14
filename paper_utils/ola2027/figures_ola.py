@@ -9,7 +9,7 @@ Style (revised 7 November 2026): journal-style sans-serif type, a diverging red-
 "no effect", white cell separators instead of frames and hatching, algorithms grouped by family, and the two
 follow-up experiments as separate panels. The page footprint of both figures is unchanged (12.2 x 11.6 cm and
 12.2 x 9.4 cm), so the paper's layout does not move.
-Run:  python papers/parameter_transfer/ola2027/figures_ola.py
+Run:  python paper_utils/parameter_transfer/ola2027/figures_ola.py
 """
 import os
 

@@ -24,7 +24,7 @@ import time
 from contextlib import contextmanager
 
 CLAIM_HEARTBEAT_SECONDS = 60
-CLAIM_STALE_SECONDS = 600            # ten missed heartbeats: the claiming job is dead
+CLAIM_STALE_SECONDS = 600
 # A directory another node has just created can stay invisible to this node's lookup cache for
 # up to about a minute: an exclusive create inside it then fails with ENOENT although the directory
 # exists. Creates retry that long.
