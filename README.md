@@ -1,6 +1,8 @@
 # Code for "Transferring tuned configurations of continuous metaheuristics to subset selection"
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24090959.svg)](https://doi.org/10.5281/zenodo.24090959)
+[![Data](https://img.shields.io/badge/data-RODBUK-1f6feb)]([https://doi.org/XXXXX](https://doi.org/10.71580/SANO/QPU2E7))
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24090959.svg)](https://doi.org/10.5281/zenodo.24090959)
 [![Data](https://img.shields.io/badge/data-10.71580%2FSANO%2FQPU2E7-1f6feb.svg)](https://doi.org/10.71580/SANO/QPU2E7)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
@@ -16,8 +18,7 @@ It contains the 25 metaheuristics of the study and the four baselines, the decod
 state into a subset, the ten maximum-coverage instances, the tuned configurations, the experiment runner,
 and the scripts that produce every table and figure of the paper. It is the part of the authors' research
 package `metaheuristiczoo` that the study uses, reduced to what the study runs; the code of the algorithms
-is copied from it without changes to what it computes. The result files are published separately in the
-RODBUK repository: https://doi.org/10.71580/SANO/QPU2E7.
+is copied from it without changes to what it computes.
 
 ## Contents
 
