@@ -5,8 +5,8 @@ __pycache__/
 *.egg-info/
 # results and data stay outside the repository (published as a dataset)
 experiment_results/
-paper_utils/parameter_transfer/tables/
-paper_utils/parameter_transfer/figures/
-paper_utils/parameter_transfer/*numbers.json
+paper_utils/tables/
+paper_utils/figures/
+paper_utils/*numbers.json
 paper_utils/ola2027/tables/
 paper_utils/ola2027/figures/

@@ -18,7 +18,7 @@ SJC818/S800/p5 and SJC818/S1200/p3. As declared in 9s:
   an algorithm without that Stage 2 effect (JSO: A12 0.50 in both cells) gets "no Stage 2 effect";
   its tests are reported as description only.
 
-Run from the repository root:  python paper_utils/parameter_transfer/m3_analysis.py
+Run from the repository root:  python paper_utils/m3_analysis.py
 """
 import glob
 import json
@@ -29,8 +29,8 @@ import h5py
 import numpy as np
 import pandas as pd
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-OUT = os.path.join(ROOT, "paper_utils", "parameter_transfer")
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))   # repository root
+OUT = os.path.join(ROOT, "paper_utils")
 TAB = os.path.join(OUT, "tables")
 sys.path.insert(0, os.path.join(ROOT, "src"))
 os.chdir(ROOT)

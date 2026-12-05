@@ -14,7 +14,7 @@ S<-C[g] (S with C's group g) and C<-S[g]. As declared in 9r:
   contributes : otherwise, in at least one direction >= 2 of 4 cells significant with share > 0
   no detectable role : otherwise
 
-Run from the repository root:  python paper_utils/parameter_transfer/m1a_analysis.py
+Run from the repository root:  python paper_utils/m1a_analysis.py
 """
 import glob
 import json
@@ -25,8 +25,8 @@ import h5py
 import numpy as np
 import pandas as pd
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-OUT = os.path.join(ROOT, "paper_utils", "parameter_transfer")
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))   # repository root
+OUT = os.path.join(ROOT, "paper_utils")
 TAB = os.path.join(OUT, "tables")
 sys.path.insert(0, os.path.join(ROOT, "src"))
 os.chdir(ROOT)

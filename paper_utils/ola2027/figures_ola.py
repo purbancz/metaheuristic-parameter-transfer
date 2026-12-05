@@ -9,7 +9,7 @@ Style (revised 7 November 2026): journal-style sans-serif type, a diverging red-
 "no effect", white cell separators instead of frames and hatching, algorithms grouped by family, and the two
 follow-up experiments as separate panels. The page footprint of both figures is unchanged (12.2 x 11.6 cm and
 12.2 x 9.4 cm), so the paper's layout does not move.
-Run:  python paper_utils/parameter_transfer/ola2027/figures_ola.py
+Run:  python paper_utils/ola2027/figures_ola.py
 """
 import os
 
@@ -23,8 +23,8 @@ from matplotlib.lines import Line2D  # noqa: E402
 from matplotlib.patches import Patch, Rectangle  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PT = os.path.dirname(HERE)
-ROOT = os.path.dirname(os.path.dirname(PT))
+PT = os.path.dirname(HERE)                                   # paper_utils
+ROOT = os.path.dirname(PT)                                   # repository root
 TAB, FIG = os.path.join(PT, "tables"), os.path.join(HERE, "figures")
 os.makedirs(FIG, exist_ok=True)
 names = pd.read_csv(os.path.join(HERE, "names.csv"))
@@ -212,7 +212,7 @@ def draw_share(ax, share, count, outcome, rows, group_titles):
                                    zorder=4, clip_on=False))
         if o == "no Stage 2 effect":
             ax.add_patch(Rectangle((2 * gi - 0.5, i - 0.5), 2, 1, facecolor="#f4f4f4", edgecolor="white", lw=0.8))
-            ax.text(2 * gi + 0.5, i, "no effect\nin main\ncomparison", ha="center", va="center", fontsize=FS,
+            ax.text(2 * gi + 0.5, i, "no effect in\nthe main\ncomparison", ha="center", va="center", fontsize=FS,
                     linespacing=0.95)
     ax.set_xticks(range(share.shape[1]))
     ax.set_xticklabels([DLAB[d] for d in DIRS] * len(group_titles))
@@ -233,6 +233,9 @@ gs = fig.add_gridspec(1, 4, width_ratios=[6.0, 1.75, 2.0, 0.16], wspace=0.0)
 ax, bx, cax = fig.add_subplot(gs[0, 0]), fig.add_subplot(gs[0, 2]), fig.add_subplot(gs[0, 3])
 draw_share(ax, sa, ca, oa, M1A_ROWS, ["Base\n($w$, $c_1$, $c_2$)", "Role\ncoefficients", "Role probabilities\nor fractions"])
 draw_share(bx, sb, cbn, ob, M3_ROWS, [""])
+# IKUN-GA's three groups (variation, niching, elitism) sit in the PSO columns; the asterisk points to the caption
+# (author, 19 November 2026)
+ax.set_yticklabels([NAME[a] + ("*" if a == "IKUNGA" else "") for a in M1A_ROWS])
 bx.set_ylim(len(M1A_ROWS) - 0.5, -0.5)                                     # same row height as panel a
 sm = plt.cm.ScalarMappable(norm=snorm, cmap=CMAP)
 cb = fig.colorbar(sm, cax=cax)
@@ -244,11 +247,22 @@ fig.subplots_adjust(left=0.2, right=0.89, top=0.83, bottom=0.135)
 pos = cax.get_position()                                                     # colorbar: height of panel b's rows
 bpos = bx.get_position()
 cax.set_position([pos.x0 + 0.015, bpos.y0 + bpos.height * (3 / 7), pos.width * 0.7, bpos.height * 4 / 7])
-panel_label(fig, ax, "a", r"Parameter-group swap, GR ($n=100$" + DASH + "$150$)", dx=-0.13)
-panel_label(fig, bx, "b", "Population swap, SJC818", dx=-0.1)
+# Panel titles: one common baseline, each letter at the left edge of its panel's row labels (19 November 2026;
+# before, both were placed by fixed offsets and by the bottom of their bounding boxes, so they did not line up).
+fig.canvas.draw()
+_r = fig.canvas.get_renderer()
+_inv = fig.transFigure.inverted()
+_ytop = max(ax.get_position().y1, bx.get_position().y1) + 0.075
+for _axis, _letter, _title in ((ax, "a", r"Parameter-group swap, GR ($n=100$" + DASH + "$150$)"),
+                               (bx, "b", "Population swap, SJC818")):
+    _x0 = _inv.transform((min(t.get_window_extent(_r).x0 for t in _axis.get_yticklabels()), 0))[0]
+    _lt = fig.text(_x0, _ytop, r"\textbf{%s}" % _letter if USETEX else _letter, fontsize=FS, fontweight="bold",
+                   ha="left", va="baseline")
+    _x1 = _inv.transform((_lt.get_window_extent(_r).x1, 0))[0]
+    fig.text(_x1 + 0.012, _ytop, _title, fontsize=FS, ha="left", va="baseline")
 fig.legend(handles=[Line2D([], [], color=INK, lw=1.1, label="Carries"),
                     Line2D([], [], color=INK, lw=0.9, ls=(0, (2.2, 1.4)), label="Contributes"),
-                    Patch(facecolor="white", edgecolor=MID, lw=0.5, label="Unframed: no detectable role")],
+                    Patch(facecolor="white", edgecolor=MID, lw=0.5, label="Unframed: no detectable contribution")],
            loc="lower center", bbox_to_anchor=(0.5, 0.0), ncol=3, handlelength=1.8, columnspacing=1.4)
 check_fonts(fig, "fig2")
 for ext in ("pdf", "png"):

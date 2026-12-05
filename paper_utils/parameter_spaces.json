@@ -1,5 +1,5 @@
 {
- "note": "the irace parameter spaces of the 25 algorithms, as the tuning runs used them; read by papers/parameter_transfer/analysis.py for the parameter ranges",
+ "note": "the irace parameter spaces of the 25 algorithms, as the tuning runs used them; read by paper_utils/analysis.py for the parameter ranges",
  "algorithms": {
   "PSO": [
    {

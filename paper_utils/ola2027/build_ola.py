@@ -4,7 +4,7 @@ Read-only on everything outside ola2027/. Inputs: ../tables/*.csv, ../numbers.js
 parameter sets' `preamble` fields (asserted, not parsed) and the Stage 2 run table's certified optima
 (asserted). No number in a table is typed by hand except the instance definitions of the 9g-amendment
 table and the tuning-protocol facts of Table 1; both are asserted against their sources below.
-Run:  python paper_utils/parameter_transfer/ola2027/build_ola.py
+Run:  python paper_utils/ola2027/build_ola.py
 """
 import json
 import os
@@ -13,8 +13,8 @@ import numpy as np
 import pandas as pd
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PT = os.path.dirname(HERE)                                   # paper_utils/parameter_transfer
-ROOT = os.path.dirname(os.path.dirname(PT))                  # repository root
+PT = os.path.dirname(HERE)                                   # paper_utils
+ROOT = os.path.dirname(PT)                                   # repository root
 TAB, OUT_T = os.path.join(PT, "tables"), os.path.join(HERE, "tables")
 os.makedirs(OUT_T, exist_ok=True)
 NAME = dict(pd.read_csv(os.path.join(HERE, "names.csv"))[["roster_name", "short_name"]].values)
@@ -79,7 +79,7 @@ write_tex("tab_configs.tex", ["", "Subset-tuned (S)", "Continuous-tuned (C)"], [
      r"36: nine benchmark functions in dimensions 20 and 100, two random instances each"],
     ["Evaluations per algorithm run", r"\mbox{$\min(\max(20p(n-p),5\cdot10^3),2\cdot10^5)$}",
      r"\mbox{$\min(10^4D,2.5\cdot10^5)$}"],
-    ["Algorithm runs allowed to irace", r"$1000\sqrt{k}$", r"$1000\,k$"],
+    ["Tuning budget (algorithm runs)", r"$1000\sqrt{k}$", r"$1000\,k$"],
     # removed by the author on 7 November 2026 (kept here for reference):
     # ["Instances evaluated together by irace", "2 (both problems of one graph)", "9 (one per function)"],
     ["Boundary handling in tuning", "reflection", "clipping"],
@@ -101,7 +101,7 @@ for name, n, p, s, opt in INST:
     budget = int(min(1e6, max(5e3, 100 * p * (n - p))))
     rows.append([name.replace("/", " "), f(n), f(p), f(s), f(opt), f"{100 * opt / n:.1f}", f(budget),
                  f(bool(bl.loc[name, "ceiling"]))])
-write_tex("tab_instances.tex", ["Instance", "$n$", "$p$", "Radius", "Optimum", r"\shortstack{Coverage\\(\%)}", "Evaluations", r"\shortstack{Solved by\\baselines}"],
+write_tex("tab_instances.tex", ["Instance", "$n$", "$p$", "Radius", "Optimum", r"\shortstack{Coverage (\%)}", "Evaluations", r"\shortstack{Solved by\\baselines}"],
           rows, "@{}lccccccc@{}")
 
 # ------------------------------------------------------------------ Table 3: verdicts by instance
