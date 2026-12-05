@@ -8,6 +8,7 @@ Run:  python paper_utils/ola2027/build_ola.py
 """
 import json
 import os
+import sys
 
 import numpy as np
 import pandas as pd
@@ -16,6 +17,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PT = os.path.dirname(HERE)                                   # paper_utils
 ROOT = os.path.dirname(PT)                                   # repository root
 TAB, OUT_T = os.path.join(PT, "tables"), os.path.join(HERE, "tables")
+sys.path.insert(0, os.path.join(ROOT, "src"))
+from metaheuristiczoo.experiment.protocol import ANALYSIS_DIR  # noqa: E402
+A_DIR = ANALYSIS_DIR if os.path.isabs(ANALYSIS_DIR) else os.path.join(ROOT, ANALYSIS_DIR)
 os.makedirs(OUT_T, exist_ok=True)
 NAME = dict(pd.read_csv(os.path.join(HERE, "names.csv"))[["roster_name", "short_name"]].values)
 
@@ -92,7 +96,7 @@ INST = [("GR100/S50/p10", 100, 10, 50, 76), ("GR100/S65/p8", 100, 8, 65, 90), ("
         ("GR150/S80/p10", 150, 10, 80, 110), ("SJC324/S800/p2", 324, 2, 800, 247), ("SJC324/S1200/p1", 324, 1, 1200, 271),
         ("SJC818/S800/p5", 818, 5, 800, 582), ("SJC818/S1200/p3", 818, 3, 1200, 603),
         ("PCB3038/S400/p17", 3038, 17, 400, 2468), ("PCB3038/S400/p20", 3038, 20, 400, 2736)]
-runs_opt = pd.read_csv(os.path.join(ROOT, "experiment_results", "analysis", "transfer", "transfer_runs.csv"),
+runs_opt = pd.read_csv(os.path.join(A_DIR, "transfer_runs.csv"),
                        usecols=["instance", "n", "optimum"]).groupby("instance").first()
 bl = tab("stage2_baseline_hit_rates.csv").set_index("instance")
 rows = []

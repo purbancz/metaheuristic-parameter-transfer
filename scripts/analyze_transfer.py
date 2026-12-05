@@ -1,6 +1,6 @@
 """Report of the main comparison: S against C on the ten instances, with the baselines.
 
-    python scripts/analyze_transfer.py                                   # experiment_results/
+    python scripts/analyze_transfer.py                                   # MZOO_RESULTS_DIR or experiment_results/
     python scripts/analyze_transfer.py --results-dir /path/experiment_results --out analysis/transfer
 
 Reads <results>/<section>/ (main arm and baselines) and <results>/control/<set>/<section>/ (control
@@ -16,19 +16,23 @@ import os
 
 import pandas as pd
 
+from metaheuristiczoo.experiment.protocol import ANALYSIS_DIR, RESULTS_DIR
 from metaheuristiczoo.experiment.statistics.transfer import BASELINE, CONTROL, MAIN, SECTIONS, analyse
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--results-dir", default="experiment_results")
+    parser.add_argument("--results-dir", default=RESULTS_DIR, help="default: MZOO_RESULTS_DIR or experiment_results")
     parser.add_argument("--section", default="transfer", choices=SECTIONS,
                         help="the suite section (the study has one, transfer)")
-    parser.add_argument("--out", default=None, help="default: <results-dir>/analysis/<section>")
+    parser.add_argument("--out", default=None,
+                        help="default: MZOO_ANALYSIS_DIR, else <results-dir>/analysis/<section>")
     args = parser.parse_args()
 
     report = analyse(args.results_dir, section=args.section)
-    args.out = args.out or os.path.join(args.results_dir, "analysis", args.section)
+    if not args.out:
+        args.out = (os.environ.get("MZOO_ANALYSIS_DIR") if args.section == "transfer" else None) or \
+            os.path.join(args.results_dir, "analysis", args.section)
     written = report.write(args.out)
     runs = report.runs
     pd.set_option("display.width", 160, "display.max_columns", 20, "display.max_rows", 200)

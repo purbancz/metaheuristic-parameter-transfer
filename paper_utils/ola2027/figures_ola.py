@@ -12,6 +12,7 @@ follow-up experiments as separate panels. The page footprint of both figures is 
 Run:  python paper_utils/ola2027/figures_ola.py
 """
 import os
+import sys
 
 import matplotlib
 matplotlib.use("Agg")
@@ -26,6 +27,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PT = os.path.dirname(HERE)                                   # paper_utils
 ROOT = os.path.dirname(PT)                                   # repository root
 TAB, FIG = os.path.join(PT, "tables"), os.path.join(HERE, "figures")
+sys.path.insert(0, os.path.join(ROOT, "src"))
+from metaheuristiczoo.experiment.protocol import ANALYSIS_DIR  # noqa: E402
+A_DIR = ANALYSIS_DIR if os.path.isabs(ANALYSIS_DIR) else os.path.join(ROOT, ANALYSIS_DIR)
 os.makedirs(FIG, exist_ok=True)
 names = pd.read_csv(os.path.join(HERE, "names.csv"))
 NAME = dict(names[["roster_name", "short_name"]].values)
@@ -88,7 +92,7 @@ def panel_label(fig, ax, letter, title, dx=-0.0):
 
 
 # ================================================================== Figure 1: main comparison
-paired = pd.read_csv(os.path.join(ROOT, "experiment_results", "analysis", "transfer", "transfer_paired.csv"))
+paired = pd.read_csv(os.path.join(A_DIR, "transfer_paired.csv"))
 bl = pd.read_csv(os.path.join(TAB, "stage2_baseline_hit_rates.csv"))
 by_alg = pd.read_csv(os.path.join(TAB, "verdicts_by_algorithm.csv")).set_index("algorithm")
 CEIL = sorted(bl.instance[bl.ceiling])

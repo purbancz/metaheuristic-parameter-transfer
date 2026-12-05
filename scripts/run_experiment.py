@@ -8,10 +8,11 @@ Job scope, from the environment (all optional; without any, the main arm of the 
     EXPERIMENT_ALGORITHMS  algorithm names or globs, e.g. PSO,Hybrid*  (experiment.roster)
     EXPERIMENT_PROBLEMS    problem names or globs, e.g. '*SJC818/*'
     EXPERIMENT_CONTROL_SET run another parameter set (C or a follow-up set) instead of S, without the
-                           baselines; results under experiment_results/control/<set>/transfer
+                           baselines; results under <results>/control/<set>/transfer
     EXPERIMENT_WORKERS     processes in the pool (default: SLURM_CPUS_PER_TASK, else every core)
     EXPERIMENT_DEADLINE    epoch seconds when the allocation ends (the job stops starting runs in time)
     MZOO_DATA_ROOT         the folder with the instance networks (scripts/fetch_subset_data.py)
+    MZOO_RESULTS_DIR       <results>: where result files are written (default: experiment_results/ here)
 """
 import os
 from multiprocessing import cpu_count

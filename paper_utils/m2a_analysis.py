@@ -28,16 +28,17 @@ sys.path.insert(0, os.path.join(ROOT, "src"))
 os.chdir(ROOT)
 
 from metaheuristiczoo.experiment.statistics import transfer as T  # noqa: E402
+from metaheuristiczoo.experiment.protocol import ANALYSIS_DIR, RESULTS_DIR  # noqa: E402
 
 SETS = {"S1": "tuned_2026_10_subset_combined", "C1": "control_2026_10_continuous_bounce",
         "S2": "elite2_2026_11_subset_combined", "C2": "elite2_2026_11_continuous_bounce"}
-M2A_DIR = "experiment_results/m2a"
+M2A_DIR = os.path.join(RESULTS_DIR, "m2a")
 FOCUS = list(json.load(open(f"src/metaheuristiczoo/experiment/parameters/{SETS['S2']}.json",
                             encoding="utf-8"))["algorithms"])
 N = {}
 
 # ---------------------------------------------------------------- runs of the four arms
-stage2 = T.load_runs("experiment_results", section="transfer")
+stage2 = T.load_runs(RESULTS_DIR, section="transfer")
 m2a = T.load_runs(M2A_DIR, section="transfer")
 runs = pd.concat([stage2[stage2.arm != T.BASELINE], m2a], ignore_index=True)
 runs["arm4"] = runs.parameter_set.map({v: k for k, v in SETS.items()})
@@ -93,7 +94,7 @@ cross2 = compare("S2", "C2")
 assert len(cross2) == 20, len(cross2)
 
 # ---------------------------------------------------------------- comparison 3: Stage 2 reference
-ref = pd.read_csv("experiment_results/analysis/transfer/transfer_paired.csv")
+ref = pd.read_csv(os.path.join(ANALYSIS_DIR, "transfer_paired.csv"))
 ref = ref[ref.algorithm.isin(FOCUS) & ref.instance.str.startswith("GR")].copy()
 ref["magnitude_abs"] = (ref.a12_main_vs_control - 0.5).abs()
 assert len(ref) == 28, len(ref)

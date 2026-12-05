@@ -26,6 +26,7 @@ sys.path.insert(0, os.path.join(ROOT, "src"))
 os.chdir(ROOT)
 
 from metaheuristiczoo.experiment.statistics import transfer as T  # noqa: E402
+from metaheuristiczoo.experiment.protocol import ANALYSIS_DIR, RESULTS_DIR  # noqa: E402
 
 
 # ---------------------------------------------------------------- irace parameter spaces
@@ -58,9 +59,8 @@ SETS = {k: json.load(open(PDIR + f, encoding="utf-8")) for k, f in [
     ("subset", "tuned_2026_10_subset_combined.json"),
     ("control", "control_2026_10_continuous_bounce.json"),
     ("diverse_v2", "tuned_2026_10_diverse_v2.json")]}
-A_DIR = "experiment_results/analysis/transfer/"
-paired = pd.read_csv(A_DIR + "transfer_paired.csv")
-runs = pd.read_csv(A_DIR + "transfer_runs.csv")
+paired = pd.read_csv(os.path.join(ANALYSIS_DIR, "transfer_paired.csv"))
+runs = pd.read_csv(os.path.join(ANALYSIS_DIR, "transfer_runs.csv"))
 N = {}
 
 # ---------------------------------------------------------------- 0. reproduction gate
@@ -228,8 +228,8 @@ def _scan(files, arm):
     return conf, times
 
 
-F_MAIN = sorted(glob.glob("experiment_results/transfer/*.h5"))
-F_CTRL = sorted(glob.glob("experiment_results/control/control_2026_10_continuous_bounce/transfer/*.h5"))
+F_MAIN = sorted(glob.glob(os.path.join(RESULTS_DIR, "transfer", "*.h5")))
+F_CTRL = sorted(glob.glob(os.path.join(RESULTS_DIR, "control", "control_2026_10_continuous_bounce", "transfer", "*.h5")))
 c1, t1 = _scan(F_MAIN, "stage2_main")
 c2, t2 = _scan(F_CTRL, "stage2_control")
 RT = pd.DataFrame(t1 + t2)

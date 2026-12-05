@@ -74,11 +74,14 @@ export MZOO_DATA_ROOT=<data dir>
 
 ## Reproducing the paper from the published results
 
-Place (or link) the dataset's `experiment_results/` folder in this directory, then run the commands below.
-The dataset stores the result files under shortened names (`<instance>__<algorithm>.h5`); the scripts find
-the files by pattern, so the names make no difference to them. Then run
+Point `MZOO_RESULTS_DIR` at the dataset's `experiment_results/` folder; nothing has to be copied or linked
+(without the variable, the scripts look for `experiment_results/` in this directory). The dataset stores the
+result files under shortened names (`<instance>__<algorithm>.h5`); the scripts find the files by pattern, so
+the names make no difference to them.
 
 ```bash
+export MZOO_RESULTS_DIR=<dataset>/experiment_results
+export MZOO_ANALYSIS_DIR=<a writable folder>    # optional, see below
 python scripts/analyze_transfer.py
 python paper_utils/analysis.py
 python paper_utils/m2a_analysis.py
@@ -88,7 +91,11 @@ python paper_utils/ola2027/figures_ola.py
 python paper_utils/ola2027/build_ola.py
 ```
 
-The first command writes `experiment_results/analysis/transfer/`; the others write
+The first command recomputes the analysis tables of the main comparison (`analysis/transfer/`) and writes
+them to `MZOO_ANALYSIS_DIR`, or, without it, to `analysis/transfer/` inside the results folder. The dataset
+already contains these tables, so the first command can be skipped. If you run it with `MZOO_RESULTS_DIR`
+pointing at the dataset, set `MZOO_ANALYSIS_DIR` as well, so that the dataset itself is not written to; the
+later scripts then read the tables from there. The others write
 `paper_utils/tables/`, the `*numbers.json` files, and the paper's figures and LaTeX tables
 under `paper_utils/ola2027/`. The same files are in the dataset (`derived/`), and a run of
 these scripts on the published results reproduces them byte for byte. The figures use the Source Sans Pro
@@ -105,6 +112,9 @@ Re-running a stored cell reproduces it exactly: we re-ran cells of PSO, a role-b
 IKUN-GA and the four baselines under S, C and a follow-up set with this code, and the final values and
 convergence curves were identical, bit for bit, to the stored ones. The whole main comparison is large: the
 stored runs took about 2,000 core-hours for S and 2,500 for C, most of it on the PCB3038 instances.
+
+New runs are written to the results folder: `MZOO_RESULTS_DIR` if it is set, else `experiment_results/` in
+this directory (the paths below assume the default).
 
 Main comparison, configuration S and the four baselines (`experiment_results/transfer/`):
 

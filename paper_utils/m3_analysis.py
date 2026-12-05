@@ -36,20 +36,21 @@ sys.path.insert(0, os.path.join(ROOT, "src"))
 os.chdir(ROOT)
 
 from metaheuristiczoo.experiment.statistics import transfer as T  # noqa: E402
+from metaheuristiczoo.experiment.protocol import ANALYSIS_DIR, RESULTS_DIR  # noqa: E402
 
 DIRECTIONS = {"subset_takes_continuous": ("S", "C"), "continuous_takes_subset": ("C", "S")}   # receiver, donor
 SHORT = {"subset_takes_continuous": "S<-C", "continuous_takes_subset": "C<-S"}
 SETS = {"S": "tuned_2026_10_subset_combined", "C": "control_2026_10_continuous_bounce"}
 for d in DIRECTIONS:
     SETS[d] = f"popswap_2026_11_{d}"
-M3_DIR = "experiment_results/m3"
+M3_DIR = os.path.join(RESULTS_DIR, "m3")
 PDIR = "src/metaheuristiczoo/experiment/parameters"
 ALGORITHMS = ["SHADE", "LSHADE", "LSRTDE", "JSO"]
 INSTANCES = ["SJC818/S800/p5", "SJC818/S1200/p3"]
 N = {}
 
 # ---------------------------------------------------------------- runs of the four arms
-stage2 = T.load_runs("experiment_results", section="transfer")
+stage2 = T.load_runs(RESULTS_DIR, section="transfer")
 m3 = T.load_runs(M3_DIR, section="transfer")
 runs = pd.concat([stage2[stage2.arm != T.BASELINE], m3], ignore_index=True)
 runs["arm4"] = runs.parameter_set.map({v: k for k, v in SETS.items()})
@@ -83,7 +84,7 @@ def _stored_configuration_check():
                             mismatched += 0 if same else 1
     donor_population = {}
     for key, (_, donor) in DIRECTIONS.items():
-        base = "experiment_results" + ("" if donor == "S" else f"/control/{SETS[donor]}") + "/transfer"
+        base = os.path.join(RESULTS_DIR, *([] if donor == "S" else ["control", SETS[donor]]), "transfer")
         for path in glob.glob(f"{base}/*SJC818*.h5"):
             with h5py.File(path, "r") as h:
                 problem = list(h)[0]
@@ -112,7 +113,7 @@ def compare(first, second):
 
 
 # ---------------------------------------------------------------- Stage 2 effect E
-ref = pd.read_csv("experiment_results/analysis/transfer/transfer_paired.csv")
+ref = pd.read_csv(os.path.join(ANALYSIS_DIR, "transfer_paired.csv"))
 ref = ref[ref.algorithm.isin(ALGORITHMS) & ref.instance.isin(INSTANCES)]
 ref = ref[["algorithm", "instance", "a12_main_vs_control", "verdict"]].rename(
     columns={"a12_main_vs_control": "a12_S_vs_C", "verdict": "stage2_verdict"})

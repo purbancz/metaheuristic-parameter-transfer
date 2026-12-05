@@ -32,6 +32,7 @@ sys.path.insert(0, os.path.join(ROOT, "src"))
 os.chdir(ROOT)
 
 from metaheuristiczoo.experiment.statistics import transfer as T  # noqa: E402
+from metaheuristiczoo.experiment.protocol import ANALYSIS_DIR, RESULTS_DIR  # noqa: E402
 
 GROUPS = ("base", "coefficients", "shares")
 DIRECTIONS = {"subset_takes_continuous": ("S", "C"), "continuous_takes_subset": ("C", "S")}   # receiver, donor
@@ -40,13 +41,13 @@ SETS = {"S": "tuned_2026_10_subset_combined", "C": "control_2026_10_continuous_b
 for d in DIRECTIONS:
     for g in GROUPS:
         SETS[f"{d}:{g}"] = f"swap_2026_11_{d}_{g}"
-M1A_DIR = "experiment_results/m1a"
+M1A_DIR = os.path.join(RESULTS_DIR, "m1a")
 PDIR = "src/metaheuristiczoo/experiment/parameters"
 FOCUS = list(json.load(open(f"{PDIR}/{SETS['subset_takes_continuous:base']}.json", encoding="utf-8"))["algorithms"])
 N = {}
 
 # ---------------------------------------------------------------- runs of the eight arms
-stage2 = T.load_runs("experiment_results", section="transfer")
+stage2 = T.load_runs(RESULTS_DIR, section="transfer")
 m1a = T.load_runs(M1A_DIR, section="transfer")
 runs = pd.concat([stage2[stage2.arm != T.BASELINE], m1a], ignore_index=True)
 runs["arm8"] = runs.parameter_set.map({v: k for k, v in SETS.items()})
@@ -90,7 +91,7 @@ def compare(first, second):
 
 
 # ---------------------------------------------------------------- Stage 2 effect E
-ref = pd.read_csv("experiment_results/analysis/transfer/transfer_paired.csv")
+ref = pd.read_csv(os.path.join(ANALYSIS_DIR, "transfer_paired.csv"))
 ref = ref[ref.algorithm.isin(FOCUS) & ref.instance.str.startswith("GR")][["algorithm", "instance", "a12_main_vs_control"]]
 ref = ref.rename(columns={"a12_main_vs_control": "a12_S_vs_C"})
 ref["E"] = ref.a12_S_vs_C - 0.5
