@@ -5,12 +5,11 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](https://www.python.org/)
 [![Built on jMetalPy](https://img.shields.io/badge/built%20on-jMetalPy%201.7-orange.svg)](https://github.com/jMetal/jMetalPy)
-[![Paper: OLA 2027](https://img.shields.io/badge/paper-OLA%202027%20(in%20preparation)-lightgrey.svg)](https://ola2027.sciencesconf.org/)
 
 This is the code of the paper
 
 > P. Urbańczyk, A. Urbańczyk. *Transferring tuned configurations of continuous metaheuristics to subset
-> selection: a parameter-swap study on maximum coverage.* In preparation for OLA 2027.
+> selection: a parameter-swap study on maximum coverage.*
 
 It contains the 25 metaheuristics of the study and the four baselines, the decoder that turns a continuous
 state into a subset, the ten maximum-coverage instances, the tuned configurations, the experiment runner,
@@ -31,7 +30,7 @@ is copied from it without changes to what it computes.
 | `scripts/analyze_transfer.py` | paired statistics of the main comparison |
 | `paper_utils/*.py` | tables and numbers of the paper and of the three follow-ups |
 | `paper_utils/parameter_spaces.json` | the irace parameter ranges of the 25 algorithms (used for the parameter-difference table) |
-| `paper_utils/ola2027/` | the paper's figures (`figures_ola.py`) and LaTeX tables (`build_ola.py`) |
+| `paper_utils/paper/` | the paper's figures (`build_figures.py`) and LaTeX tables (`build_tables.py`) |
 
 ### Parameter sets
 
@@ -87,8 +86,8 @@ python paper_utils/analysis.py
 python paper_utils/m2a_analysis.py
 python paper_utils/m1a_analysis.py
 python paper_utils/m3_analysis.py
-python paper_utils/ola2027/figures_ola.py
-python paper_utils/ola2027/build_ola.py
+python paper_utils/paper/build_figures.py
+python paper_utils/paper/build_tables.py
 ```
 
 The first command recomputes the analysis tables of the main comparison (`analysis/transfer/`) and writes
@@ -97,7 +96,7 @@ already contains these tables, so the first command can be skipped. If you run i
 pointing at the dataset, set `MZOO_ANALYSIS_DIR` as well, so that the dataset itself is not written to; the
 later scripts then read the tables from there. The others write
 `paper_utils/tables/`, the `*numbers.json` files, and the paper's figures and LaTeX tables
-under `paper_utils/ola2027/`. The same files are in the dataset (`derived/`), and a run of
+under `paper_utils/paper/`. The same files are in the dataset (`derived/`), and a run of
 these scripts on the published results reproduces them byte for byte. The figures use the Source Sans Pro
 font when it is installed (`FIG_FONT` selects another one).
 

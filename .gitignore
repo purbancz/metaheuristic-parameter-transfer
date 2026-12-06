@@ -8,5 +8,5 @@ experiment_results/
 paper_utils/tables/
 paper_utils/figures/
 paper_utils/*numbers.json
-paper_utils/ola2027/tables/
-paper_utils/ola2027/figures/
+paper_utils/paper/tables/
+paper_utils/paper/figures/

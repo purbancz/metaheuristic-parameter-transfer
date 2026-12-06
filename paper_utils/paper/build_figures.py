@@ -1,15 +1,15 @@
-"""OLA 2027 paper: Figures 1 and 2 for the LNCS text width (12.2 cm), no text below 7 pt, short names.
+"""The paper: Figures 1 and 2 for the LNCS text width (12.2 cm), no text below 7 pt, short names.
 
 Read-only. Figure 1 uses the sources of analysis.py's Figure 1 (experiment_results/analysis/transfer/
 transfer_paired.csv, ../tables/stage2_baseline_hit_rates.csv, ../tables/verdicts_by_algorithm.csv); Figure 2
 the sources of figures_followups.py (../tables/m1a_blocks.csv, m3_blocks.csv). Writes
-ola2027/figures/fig1_verdicts.{pdf,png} and fig2_followups.{pdf,png}; ../figures/ is not touched.
+paper/figures/fig1_verdicts.{pdf,png} and fig2_followups.{pdf,png}; ../figures/ is not touched.
 
 Style (revised 7 November 2026): journal-style sans-serif type, a diverging red-blue scale centred on
 "no effect", white cell separators instead of frames and hatching, algorithms grouped by family, and the two
 follow-up experiments as separate panels. The page footprint of both figures is unchanged (12.2 x 11.6 cm and
 12.2 x 9.4 cm), so the paper's layout does not move.
-Run:  python paper_utils/ola2027/figures_ola.py
+Run:  python paper_utils/paper/build_figures.py
 """
 import os
 import sys
