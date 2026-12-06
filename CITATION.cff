@@ -18,7 +18,7 @@ authors:
     orcid: "https://orcid.org/0000-0002-6040-554X"
     affiliation: "AGH University of Krakow"
     email: "aurbanczyk@agh.edu.pl"
-version: "1.0"
+version: "1.1"
 doi: 10.5281/zenodo.24090959
 license: MIT
 repository-code: "https://github.com/purbancz/metaheuristic-parameter-transfer"
