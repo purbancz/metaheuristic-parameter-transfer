@@ -158,6 +158,6 @@ the code version (`git_commit`, a commit of the research repository for the publ
 
 ## Licence
 
-The code is released under the MIT License (see `LICENSE`). The result data are released under CC BY 4.0
+The code is released under the MIT License (see `LICENSE`). The result data are released under CC0 1.0
 with the dataset. The instance networks keep the licence of their source (CC BY-NC-SA 4.0) and are
 therefore fetched rather than included.
